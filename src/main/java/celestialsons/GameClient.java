@@ -28,8 +28,8 @@ public class GameClient {
     private static final int WINDOW_H = 920;
     private static final long STATE_REFRESH_INTERVAL_NANOS = 250_000_000L;
 
-    private static final String FONT_REGULAR_PATH = "assets/fonts/Roboto-Bold.ttf";
-    private static final String FONT_BOLD_PATH = "assets/fonts/Roboto-Regular.ttf";
+    private static final String FONT_REGULAR_PATH = "assets/fonts/Roboto-Regular.ttf";
+    private static final String FONT_BOLD_PATH = "assets/fonts/Roboto-Bold.ttf";
 
     // Palette
     private static final float[] BG_ROOT = rgb(11, 17, 28);
