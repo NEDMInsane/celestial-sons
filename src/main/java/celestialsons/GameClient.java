@@ -351,7 +351,7 @@ public class GameClient {
     // --------------------------------------
 
     private static final float HEADER_H = 110; // defualt 110
-    private static final float CONTROLS_H = 10; // default 110
+    private static final float CONTROLS_H = 110; // default 110
 
     private void renderGame() {
         fillRect(0, 0, windowWidth, windowHeight, BG_VIEW);
