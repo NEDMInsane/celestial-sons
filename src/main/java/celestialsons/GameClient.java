@@ -110,6 +110,7 @@ public class GameClient {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
         glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
+        glfwWindowHint(GLFW_STENCIL_BITS, 8);
 
         window = glfwCreateWindow(windowWidth, windowHeight, "Celestial Sons", NULL, NULL);
         if (window == NULL) {
@@ -118,7 +119,8 @@ public class GameClient {
 
         setupCallbacks();
 
-        try (MemoryStack stack = stackPush()) {
+/*        Do we even need to place the window? Let the OS place it instead.
+            try (MemoryStack stack = stackPush()) {
             IntBuffer pWidth = stack.mallocInt(1);
             IntBuffer pHeight = stack.mallocInt(1);
             glfwGetWindowSize(window, pWidth, pHeight);
@@ -129,6 +131,7 @@ public class GameClient {
                         (vidmode.height() - pHeight.get(0)) / 2);
             }
         }
+*/
 
         glfwMakeContextCurrent(window);
         glfwSwapInterval(1);
