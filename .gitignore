@@ -32,3 +32,9 @@ bin/
 .DS_Store
 
 testing/notes.txt
+.gradle
+build
+out
+*.iml
+.idea/
+testing/users.csv
