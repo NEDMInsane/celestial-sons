@@ -3,7 +3,7 @@ plugins {
     id 'application'
 }
 
-group = 'celstialsons'
+group = 'celestialsons'
 version = '0.1.0'
 
 java {
@@ -19,7 +19,7 @@ repositories {
 def lwjglVersion = '3.3.6'
 def osName = System.getProperty('os.name').toLowerCase()
 def osArch = System.getProperty('os.arch').toLowerCase()
-def lwjglNatives = osName.contains('win') ? 'native-windows'
+def lwjglNatives = osName.contains('win') ? 'natives-windows'
         : osName.contains('mac') ? (osArch.contains('aarch64') ? 'natives-macos-arm64' : 'natives-macos')
         : (osArch.contains('aarch64') ? 'natives-linux-arm64' : 'natives-linux')
 
@@ -45,7 +45,7 @@ application {
 
 tasks.named('run') {
     workingDir = rootDir
-    if (System.getProperty('os.name').toLowerCase.contains('mac')){
+    if (System.getProperty('os.name').toLowerCase().contains('mac')){
         jvmArgs '-XstartOnFirstThread'
     }
 }
