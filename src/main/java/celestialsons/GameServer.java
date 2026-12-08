@@ -33,6 +33,8 @@ public class GameServer implements GameServerConnection {
     private static final double OBSTACLE_MARGIN_KM = 12.0;
     private static final double MAX_SPEED_KM_PER_SEC = 140.0;
     private static final double ACCELERATION_KM_PER_SEC2 = 42.0;
+    private static final double ARRIVAL_TOLERANCE_KM = 0.5;
+    private static final double MIN_APPROACH_KM_PER_SEC = 2.0;
 
     private final String serverName;
     private final Universe universe;
@@ -278,7 +280,6 @@ public class GameServer implements GameServerConnection {
             player.setCurrentStationName("");
             player.setFlightPlan(route);
             player.setFlightPlanLabel(buildFlightPlanLabel(route));
-            player.setCurrentSpeed(0.0);
             player.setLastMotionUpdateMillis(System.currentTimeMillis());
             record.docked = false;
             records = replaceRecord(records, record);
@@ -498,11 +499,14 @@ public class GameServer implements GameServerConnection {
 
         int routeIndex = Math.max(1, Math.min(player.getFlightPlanIndex(), route.length - 1));
         DimensionalPosition current = player.getCurrentLocation();
+
         while (routeIndex < route.length) {
             DimensionalPosition target = route[routeIndex];
             double distanceToTarget = distance(current, target);
-            if (distanceToTarget < 0.001) {
-                current = target;
+
+            if (distanceToTarget < ARRIVAL_TOLERANCE_KM) {
+                current = copyPosition(target);
+                player.setLocation(current);
                 routeIndex++;
                 continue;
             }
@@ -510,8 +514,8 @@ public class GameServer implements GameServerConnection {
             double remaining = remainingRouteDistance(current, route, routeIndex);
             double currentSpeed = player.getCurrentSpeed();
             double stoppingDistance = (currentSpeed * currentSpeed) / (2.0 * ACCELERATION_KM_PER_SEC2);
-            if (remaining <= stoppingDistance + 5.0) {
-                currentSpeed = Math.max(0.0, currentSpeed - (ACCELERATION_KM_PER_SEC2 * dt));
+            if (remaining <= stoppingDistance + ARRIVAL_TOLERANCE_KM) {
+                currentSpeed = Math.max(MIN_APPROACH_KM_PER_SEC, currentSpeed - (ACCELERATION_KM_PER_SEC2 * dt));
             } else {
                 currentSpeed = Math.min(MAX_SPEED_KM_PER_SEC, currentSpeed + (ACCELERATION_KM_PER_SEC2 * dt));
             }
