@@ -631,7 +631,7 @@ public class GameClient {
         }
 
         String label = c.name + " " + Math.round(c.distance) + " km";
-        text(blipX = blipRadius + 5, blipY = 4, label, hovered ? 12f : 11f, hovered ? fontBold : fontRegular, col);
+        text(blipX += 5, blipY += 4, label, hovered ? 12f : 11f, hovered ? fontBold : fontRegular, col);
     }
 
     // TODO: radarContactColor - change colors to a variable.
