@@ -686,10 +686,10 @@ public class GameClient {
         renderSystemMapCanvas(x, y, mapW, h);
         renderSystemMapSidePanel(x + mapW, y, SIDE_PANEL_W, h);
 
-        if (activeDialog == null && ui.mousePressedThisFrame && ui.mouseX < mapW) {
+        if (activeDialog == null && activeContextMenu == null && ui.mousePressedThisFrame && ui.mouseX < mapW) {
             handleSystemMapClick(ui.mouseX, ui.mouseY - y);
         }
-        if (activeDialog == null && ui.rightMousePressedThisFrame && ui.mouseX < mapW) {
+        if (activeDialog == null && activeContextMenu == null && ui.rightMousePressedThisFrame && ui.mouseX < mapW) {
             openSystemMapContextMenu(ui.mouseX, ui.mouseY - y);
         }
         if (activeDialog == null && ui.scrollDeltaY != 0 && ui.mouseX < mapW) {
@@ -1237,6 +1237,7 @@ public class GameClient {
             }
             text((float) x + 10, iy + 19, item.label, 13, fontRegular, TEXT_WHITE);
             if (hovered && ui.mousePressedThisFrame) {
+                ui.mousePressedThisFrame = false;
                 item.action.run();
                 System.out.println("Running action: " + item.label);
                 activeContextMenu = null;
