@@ -1,7 +1,9 @@
-
-package main.java.celestialsons.ship;
+package celestialsons.entity.ship;
 
 import java.util.HashMap;
+import java.util.UUID;
+
+import celestialsons.entity.Entity;
 import main.java.celestialsons.DimensionalPosition;
 
 /*
@@ -10,7 +12,7 @@ Impulse - Used for near orbital body travel
 Sub-Light(Harmonic Drive) - Used for intrasystem travel
 Warp/Jump - Used for interstellar travel
 */
-public class Ship {
+public class Ship extends Entity {
     private String shipType = "";
     private final HashMap<String, Integer> shipSpecialties = new HashMap<>();
     
@@ -37,7 +39,8 @@ public class Ship {
     //private HashMap<String, Modification> shipModifications = new HashMap<>();
     
     public Ship(){
-        //This is just a template and shouldnt be used.
+        //This is just a template and shouldn't be used.
+        super(UUID.randomUUID(), "EscapePod");
         this.shipType = "Escape Pod";
         
         this.shieldHitpoints = 100;
@@ -48,7 +51,8 @@ public class Ship {
         this.harmonicMaxSpeed = 1200;
     }
     
-    public Ship(String shipType, int hardPoints, int launcherSlots, int turretSlots){
+    public Ship(UUID id, String name, String shipType, int hardPoints, int launcherSlots, int turretSlots){
+        super(id, name);
         this.shipType = shipType;
         this.hardPoints = hardPoints;
         this.launcherSlots = launcherSlots;

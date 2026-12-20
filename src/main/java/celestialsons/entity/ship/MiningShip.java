@@ -1,11 +1,11 @@
+package celestialsons.entity.ship;
 
-package main.java.celestialsons.ship;
-
+import java.util.UUID;
 
 public class MiningShip extends Ship{
     
     public MiningShip(){
-        super("Mining Ship", 2,0,2);
+        super(UUID.randomUUID(), "MiningShip", "Mining Ship", 2,0,2);
         
     }
 }
