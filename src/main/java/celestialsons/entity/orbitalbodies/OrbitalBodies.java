@@ -1,8 +1,11 @@
-package main.java.celestialsons.orbitalbodies;
+package celestialsons.entity.orbitalbodies;
 
+import celestialsons.entity.Entity;
 import main.java.celestialsons.DimensionalPosition;
 
-public class OrbitalBodies {
+import java.util.UUID;
+
+public class OrbitalBodies extends Entity {
     // PLANETS MOVE(maybe)!?
     //private DimensionalPosition velocity = new DimensionalPosition(0.0, 0.0, 0.0);
     private DimensionalPosition startingPosition = new DimensionalPosition(0.0, 0.0, 0.0);
@@ -22,12 +25,10 @@ public class OrbitalBodies {
     public void setPosition(DimensionalPosition position){
         this.position = position;
     }
-    final String name;
 
-    public OrbitalBodies(String name) {
-        this.name = name;
+    public OrbitalBodies(UUID id, String name) {
+        super(id, name);
     }
 
-    public String getName() { return this.name; }
-    public String toString(){ return this.name; }
+    public String getName() { return super.getName(); }
 }

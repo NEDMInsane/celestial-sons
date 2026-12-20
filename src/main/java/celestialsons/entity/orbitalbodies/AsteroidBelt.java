@@ -1,6 +1,6 @@
+package celestialsons.entity.orbitalbodies;
 
-package main.java.celestialsons.orbitalbodies;
-
+import java.util.UUID;
 
 public class AsteroidBelt extends OrbitalBodies {
     /**
@@ -9,20 +9,14 @@ public class AsteroidBelt extends OrbitalBodies {
      */
     
     final String asteroidType;
-    private String name;
-    
-    public AsteroidBelt(){
-        super(null);
-        this.asteroidType = "";
-    }
-    
-    public AsteroidBelt(String name){
-        super(name);
+
+    public AsteroidBelt(UUID id, String name){
+        super(id, name);
         this.asteroidType = "Titanium";
     }
     
-    public AsteroidBelt(String name, String asteroidType){
-        super(name);
+    public AsteroidBelt(UUID id, String name, String asteroidType){
+        super(id, name);
         this.asteroidType = asteroidType;
     }
     
