@@ -1,5 +1,7 @@
 
-package main.java.celestialsons;
+package celestialsons.deprecated;
+
+import main.java.celestialsons.*;
 
 import java.io.File;
 import javax.swing.*;

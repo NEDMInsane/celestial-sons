@@ -3,10 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package main.java.celestialsons;
+package celestialsons.deprecated;
 
 import java.io.IOException;
 import java.util.Scanner;
+
+import main.java.celestialsons.DimensionalPosition;
+import main.java.celestialsons.PlayerCharacter;
+import main.java.celestialsons.Universe;
+import main.java.celestialsons.UniverseGenerator;
 import main.java.celestialsons.orbitalbodies.*;
 
 
