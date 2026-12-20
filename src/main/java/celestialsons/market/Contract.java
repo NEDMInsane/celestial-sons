@@ -1,4 +1,4 @@
-package main.java.celestialsons.market;
+package celestialsons.market;
 
 import java.util.Scanner;
 
