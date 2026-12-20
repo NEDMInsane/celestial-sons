@@ -1,10 +1,10 @@
-package main.java.celestialsons;
+package celestialsons;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Arrays;
-import main.java.celestialsons.orbitalbodies.*;
-import main.java.celestialsons.ship.*;
+import celestialsons.entity.orbitalbodies.*;
+import celestialsons.entity.ship.*;
 
 public class PlayerCharacter {
     private String name;

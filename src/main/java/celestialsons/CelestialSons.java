@@ -1,7 +1,4 @@
-
-package main.java.celestialsons;
-
-import javax.swing.SwingUtilities;
+package celestialsons;
 
 public class CelestialSons {
     

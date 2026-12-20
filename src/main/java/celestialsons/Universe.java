@@ -1,7 +1,6 @@
+package celestialsons;
 
-package main.java.celestialsons;
-
-import main.java.celestialsons.orbitalbodies.*;
+import celestialsons.entity.orbitalbodies.*;
 
 public class Universe {
     private final Star[] starList;

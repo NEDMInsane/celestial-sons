@@ -1,7 +1,7 @@
-package main.java.celestialsons;
+package celestialsons;
 
-import main.java.celestialsons.market.Contract;
-import main.java.celestialsons.orbitalbodies.Star;
+import celestialsons.market.Contract;
+import celestialsons.entity.orbitalbodies.Star;
 import org.lwjgl.glfw.GLFWErrorCallback;
 import org.lwjgl.glfw.GLFWVidMode;
 import org.lwjgl.opengl.GL;

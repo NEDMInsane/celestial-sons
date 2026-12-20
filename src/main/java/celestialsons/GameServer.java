@@ -1,12 +1,12 @@
-package main.java.celestialsons;
+package celestialsons;
 
-import main.java.celestialsons.market.Contract;
-import main.java.celestialsons.market.Market;
-import main.java.celestialsons.orbitalbodies.Moon;
-import main.java.celestialsons.orbitalbodies.Planet;
-import main.java.celestialsons.orbitalbodies.SpaceStation;
-import main.java.celestialsons.orbitalbodies.Star;
-import main.java.celestialsons.ship.Ship;
+import celestialsons.market.Contract;
+import celestialsons.market.Market;
+import celestialsons.entity.orbitalbodies.Moon;
+import celestialsons.entity.orbitalbodies.Planet;
+import celestialsons.entity.orbitalbodies.SpaceStation;
+import celestialsons.entity.orbitalbodies.Star;
+import celestialsons.entity.ship.Ship;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -18,12 +18,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.Base64;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class GameServer implements GameServerConnection {
     private static final Path USERS_DATABASE = Paths.get("testing", "users.csv");
@@ -128,7 +123,7 @@ public class GameServer implements GameServerConnection {
             PlayerCharacter player = activatePlayer(record);
             player.setName(normalizedCharacterName);
             player.setShipType(normalizedShipType);
-            player.setCurrentHull(new Ship(normalizedShipType, 0, 0, 0));
+            player.setCurrentHull(new Ship(UUID.randomUUID(), normalizedShipType.strip(), normalizedShipType, 0, 0, 0));
             player.setDocked(true);
             player.setCurrentStationName(record.stationName);
             player.setLocation(new DimensionalPosition(0.0, 0.0, 0.0));

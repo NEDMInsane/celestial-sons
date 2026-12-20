@@ -1,4 +1,4 @@
-package main.java.celestialsons;
+package celestialsons;
 
 public class CharacterMarker {
     private String name;

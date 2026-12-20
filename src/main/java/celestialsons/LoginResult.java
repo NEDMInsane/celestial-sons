@@ -1,4 +1,4 @@
-package main.java.celestialsons;
+package celestialsons;
 
 public final class LoginResult {
     private final boolean success;

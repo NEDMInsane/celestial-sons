@@ -1,7 +1,7 @@
 /**
  * TODO: This whole thing needs gone through again.
  */
-package main.java.celestialsons;
+package celestialsons;
 
 import java.io.*;
 import java.util.Arrays;
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-import main.java.celestialsons.orbitalbodies.*;
+import celestialsons.entity.orbitalbodies.*;
 
 public class FileHandling {
 

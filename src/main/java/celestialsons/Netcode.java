@@ -1,4 +1,4 @@
-package main.java.celestialsons;
+package celestialsons;
 
 import java.io.IOException;
 import java.net.ServerSocket;

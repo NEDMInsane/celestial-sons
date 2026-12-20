@@ -1,6 +1,6 @@
-package main.java.celestialsons;
+package celestialsons;
 
-import main.java.celestialsons.market.Contract;
+import celestialsons.market.Contract;
 
 public class StationState {
     private String serverName;

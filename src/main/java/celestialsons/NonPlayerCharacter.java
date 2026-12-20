@@ -1,5 +1,4 @@
-
-package main.java.celestialsons;
+package celestialsons;
 
 import java.util.Arrays;
 
